@@ -1,5 +1,5 @@
 GCC=clang
-FLAGS=-O2 -g
+FLAGS=-O2 -g -Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types
 HEADERS=-I../util/util.h -I../bunnyhop/bunnyhop.h
 
 .PHONY: all clean

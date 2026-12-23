@@ -39,7 +39,7 @@ uint64_t access_aop(uint64_t *aop, uint64_t size, uint64_t consumer_load_bit, ui
 int main(int argc, char **argv) {
 
     if(argc != 2) {
-        fprintf(stderr, "Error Usage: ./attack.out <training size>\n");
+        fprintf(stderr, "Error Usage: ./smt_attacker.out <training size>\n");
         exit(1);
     }
 

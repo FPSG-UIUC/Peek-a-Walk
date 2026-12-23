@@ -33,7 +33,7 @@ matplotlib.use("Agg")              # headless / over SSH
 import matplotlib.pyplot as plt
 
 # ------------------------------------------------------------------ EDIT ME
-BINARY         = "../training_len_flush.out"   # may be "../training_len_flush.out"
+BINARY         = "../training_len_flush.out"
 SWEEP_DIR      = "./training_len_flush_sweep"
 TRAINING_SIZES = list(range(15,25, 1))   # arg 1 -> x axis
 FLUSH_STATES   = [0, 1]                    # arg 2 -> one line each

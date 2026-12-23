@@ -21,7 +21,7 @@ int main(int argc, char **argv) {
 
     // args 
     if(argc != 4) {
-        fprintf(stderr, "Error Usage: ./training_len.out <access size> <test ptr> <test_stride>\n");
+        fprintf(stderr, "Error Usage: ./prefetch_distance.out <access size> <test ptr> <test_stride>\n");
         exit(1);
     }
     uint64_t access_size = atoi(argv[1]);

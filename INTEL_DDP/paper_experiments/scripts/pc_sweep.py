@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
 # ------------------------------------------------------------------ EDIT ME
-BINARY       = "./pc.out"              # may be "../pc.out"
+BINARY       = "../pc.out"
 SWEEP_DIR    = "./pc_sweep"
 PC_TRAIN_REL = 0                       # arg 1: train load fixed at DEFAULT_BASE
 START        = 4121                    # arg 2 start (pc.c asserts pc_test_offset > 4120)

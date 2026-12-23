@@ -38,7 +38,7 @@ uint64_t access_aop(uint64_t *aop, uint64_t size, uint64_t consumer_load_bit, ui
 int main(int argc, char **argv) {
 
     if(argc != 3) {
-        fprintf(stderr, "Error Usage: ./fixed.out <training size> <flush_enable>\n");
+        fprintf(stderr, "Error Usage: ./training_len_flush.out <training size> <flush_enable>\n");
         exit(1);
     }
 
@@ -94,7 +94,7 @@ int main(int argc, char **argv) {
     /* ensure the ptr_under_test is far away from anything allocated by test_aop */
     volatile uint64_t *guard_page2 = malloc(MB(2) * sizeof(uint64_t)); 
     for(int i = 0; i < MB(2); i += 4096)
-        guard_page[i] = rand(); 
+        guard_page2[i] = rand(); 
 
     /* create ptr_under_test */
     volatile uint64_t *ptr_under_test = mmap(0x667000000000UL, 4096, 

@@ -46,7 +46,7 @@ uint64_t access_aop(uint64_t *aop, uint64_t size, uint64_t consumer_load_bit, ui
 int main(int argc, char **argv) {
 
     if(argc != 5) {
-        fprintf(stderr, "Error Usage: ./fixed.out <training size> <access size> <test ptr offset> <sys_call_case>\n");
+        fprintf(stderr, "Error Usage: ./syscall_test.out <training size> <access size> <test ptr offset> <sys_call_case>\n");
         exit(1);
     }
 
@@ -103,7 +103,7 @@ int main(int argc, char **argv) {
     /* ensure the ptr_under_test is far away from anything allocated by test_aop */
     volatile uint64_t *guard_page2 = malloc(MB(2) * sizeof(uint64_t)); 
     for(int i = 0; i < MB(2); i += 4096)
-        guard_page[i] = rand(); 
+        guard_page2[i] = rand(); 
 
     /* create ptr_under_test */
     volatile uint64_t *ptr_under_test = mmap(0x667000000000UL, 4096, 
@@ -171,9 +171,11 @@ int main(int argc, char **argv) {
             case 0: 
                 _mm_mfence();
                 __trash = syscall(SYS_getpid); 
+                break;
             case 1:
                 _mm_mfence();
                 __trash = getpid(); 
+                break;
             case 2: //
                 _mm_mfence();
                 usleep(0); //kernel level

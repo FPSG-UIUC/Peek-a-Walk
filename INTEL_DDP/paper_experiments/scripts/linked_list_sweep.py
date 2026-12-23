@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Sweep ll.out over (training_size, test_ptr_offset) and visualize as a heatmap,
+Sweep linked_list.out over (training_size, test_ptr_offset) and visualize as a heatmap,
 in one file.
 
-ll.out usage:  ./ll.out <training size> <test ptr offset>
+linked_list.out usage:  ./linked_list.out <training size> <test ptr offset>
 It prints (stderr) ~10000 latencies on one line (an "Average:" line, if present,
 is skipped). ll.c tests whether the DMP chases a genuine scattered linked list
 (create_node offsets each node so consecutive nodes are non-adjacent). Training
@@ -38,7 +38,7 @@ matplotlib.use("Agg")              # headless / over SSH
 import matplotlib.pyplot as plt
 
 # ------------------------------------------------------------------ EDIT ME
-BINARY         = "../linked_list.out"            # may be "../ll.out"
+BINARY         = "../linked_list.out"
 SWEEP_DIR      = "./linked_list_sweep"
 TRAINING_SIZES = list(range(0, 16, 2))   # arg 1 -> heatmap x
 TEST_PTRS      = list(range(0, 18))       # arg 2 -> heatmap y (scattered chase decays fast; keep small)

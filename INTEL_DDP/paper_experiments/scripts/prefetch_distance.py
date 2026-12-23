@@ -29,7 +29,7 @@ matplotlib.use("Agg")              # headless / over SSH
 import matplotlib.pyplot as plt
 
 # ------------------------------------------------------------------ EDIT ME
-BINARY       = "../prefetch_distance.out"   # may be "../prefetch_distance.out"
+BINARY       = "../prefetch_distance.out"
 SWEEP_DIR    = "./prefetch_distance_sweep"
 ACCESS_SIZES = list(range(0, 50))     # arg 1
 TEST_PTRS    = list(range(0, 100))     # arg 2

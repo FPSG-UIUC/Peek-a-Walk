@@ -33,7 +33,7 @@ matplotlib.use("Agg")              # headless / over SSH
 import matplotlib.pyplot as plt
 
 # ------------------------------------------------------------------ EDIT ME
-BINARY         = "./indirect.out"      # may be "../indirect.out"
+BINARY         = "../indirect.out"
 SWEEP_DIR      = "./indirect_sweep"
 TRAINING_SIZES = list(range(0, 513, 8))   # arg 1 -> heatmap x
 TEST_PTRS      = list(range(0, 132))      # arg 2 -> heatmap y

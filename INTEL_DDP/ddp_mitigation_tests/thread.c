@@ -156,7 +156,7 @@ int main(int argc, char **argv) {
 
     // arg parse
     if(argc != 10) {
-        printf("Usage: ./table_re.out <core id> <repititions> <training size> <test_ptr_after> <num diff ptrs> <thrash size> <unique thrash ptrs?> <confidence thrash size> <sort output?>\n");
+        printf("Usage: ./thread.out <core id> <repititions> <training size> <test_ptr_after> <num diff ptrs> <thrash size> <unique thrash ptrs?> <confidence thrash size> <sort output?>\n");
         exit(1);
     }
     core_id = atoi(argv[1]);

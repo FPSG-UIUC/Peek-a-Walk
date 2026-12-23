@@ -37,7 +37,7 @@ uint64_t access_aop(uint64_t *aop, uint64_t size, uint64_t consumer_load_bit, ui
 int main(int argc, char **argv) {
 
     if(argc != 3) {
-        fprintf(stderr, "Error Usage: ./victim.out <access size> <test ptr offset>\n");
+        fprintf(stderr, "Error Usage: ./smt_victim.out <access size> <test ptr offset>\n");
         exit(1);
     }
     uint64_t access_size     = atoi(argv[1]);   // # of single-deref trigger loads on test_aop

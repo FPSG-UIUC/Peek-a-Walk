@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     
     /* Grab arguments */
     if(argc != 3) {
-        fprintf(stderr, "Error Usage: ./ll.out <training size> <test ptr offset>\n");
+        fprintf(stderr, "Error Usage: ./linked_list.out <training size> <test ptr offset>\n");
         exit(1);
     }
     uint64_t training_size = atoi(argv[1]);

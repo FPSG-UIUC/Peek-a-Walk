@@ -35,7 +35,7 @@ Proof of concept for a cross-thread attack. The main thread acts as an attacker 
 - `training size` — number of pointers trained on
 - `sort output?` — `1` sorts the attack timings
 
-## prime_probe.c
+## primeprobe.c
 An L1 prime+probe receiver. A 12-way eviction set is constructed so that `0x667000000000` (`secret_ptr` VA) maps to the set. The loop primes 12 ways and checks which lines are evicted.
 
 ### Inputs
@@ -82,24 +82,36 @@ Tests cross-thread training and the DDP's PC confidence table. Sixteen copies of
 ### Inputs
 - Same as `transient_activation.c` (`core id`, `reps`, `training size`, `test_ptr_after`, `num diff ptrs`, `thrash size`, `unique thrash ptrs?`, `confidence thrash size`, `sort output?`)
 
-## sys_call.c
-Tests whether executing a system call between training and testing triggers a DDP flush.
+## syscall_test.c
+Tests whether executing a system call between training and activation flushes the DDP's training state. Each trial flushes the training AoP, trains on it (double dereference), runs one of the cases below, then does `access size` single-dereference trigger loads on `test_aop` and times `ptr_under_test`. Base trials (target set to `NULL`) are counted as false positives if they hit.
+
+| `sys_call_case` | Between training and activation |
+|---|---|
+| 0 | raw `syscall(SYS_getpid)` |
+| 1 | glibc `getpid()` |
+| 2 | `usleep(0)` (enters the scheduler: one voluntary context switch per trial) |
+| 3 | nothing (control) |
+
+The run prints the voluntary/involuntary context-switch counts from `getrusage`. Case 2 should show about `2 * TRIALS` voluntary switches and cases 0, 1 and 3 about 0. If not, the case is not doing what its label says.
 
 ### Inputs
-- None
+- `training size` — number of pointers trained on
+- `access size` — number of single-dereference trigger loads after the syscall
+- `test ptr offset` — index in `test_aop` where `ptr_under_test` is planted
+- `sys_call_case` — 0–3, see table above
 
-## SMT_attacker.c
+## smt_attacker.c
 Tests whether an SMT sibling process pinned to the same physical core can train and induce the DDP to dereference a pointer in the victim process.
 
 ### Inputs
 - `training_size` — number of pointers trained on
 
-## SMT_victim.c
-Times its own `ptr_under_test` to determine if the `SMT_attacker` sibling induced a DDP dereference. Timing is synchronized via barriers.
+## smt_victim.c
+Times its own `ptr_under_test` to determine if the `smt_attacker` sibling induced a DDP dereference. Timing is synchronized via barriers.
 
 ### Inputs
 - `access_size` — number of single load activations
 - `test_offset` — offset where `ptr_under_test` is planted in `test_aop`
 
-## SMT_shared.c / SMT_shared.h
-Shared resources such as barrier data types and helper functions.
+## dmp_shared.h
+Shared resources for `smt_attacker.c` / `smt_victim.c`: POSIX shared memory mapped at the same fixed virtual addresses in both processes (`ptr_under_test`, training buffer and training AoP), and a two-party barrier used to keep the two processes in lockstep. Run the attacker and victim at the same time, pinned to the two logical CPUs of one physical core.
